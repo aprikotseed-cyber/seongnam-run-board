@@ -5,7 +5,7 @@ window.BOARD_CONFIG = {
   //  - 유튜브 링크: "https://www.youtube.com/watch?v=영상ID" 또는 "https://youtu.be/영상ID"
   //  - 다른 동영상 파일 주소: "https://.../promo.mp4"
   // 주소 뒤에 ?video=링크 를 붙여도 이 값 대신 쓰입니다.
-  video: "",
+  video: "promo-h264.mp4",
 
   // 라스런월드 서버의 공개 합계 주소. 비워 두면 '예시 데이터'로 화면을 보여 줍니다.
   dataUrl: "",
