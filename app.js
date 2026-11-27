@@ -42,7 +42,7 @@
     const vm = vimeoId(src);
     if (yt) {
       const f = document.createElement("iframe");
-      f.src = `https://www.youtube.com/embed/${yt}?autoplay=1&mute=1&loop=1&playlist=${yt}&controls=0&rel=0&playsinline=1&modestbranding=1`;
+      f.src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&loop=1&playlist=${yt}&controls=0&rel=0&playsinline=1&modestbranding=1`;
       f.allow = "autoplay; encrypted-media; picture-in-picture";
       f.title = "RAS런월드 홍보 영상";
       box.replaceChildren(f);
