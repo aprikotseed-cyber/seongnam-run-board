@@ -1,0 +1,282 @@
+/* 로비 대형 TV(1920×1080) 기준으로 그리고, 화면 크기에 맞춰 통째로 줄이거나 늘립니다. */
+:root {
+  --bg: #f6efe1;
+  --card: #fffaf0;
+  --ink: #23201c;
+  --ink-soft: #5c5348;
+  --line: #e4d7bf;
+  --gold: #e2a11b;
+  --gold-deep: #b97a00;
+  --blue: #0095e9;
+  --red: #df6663;
+  --green: #3d9e63;
+  --shadow: 0 6px 18px rgba(80, 60, 20, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+}
+
+#stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: center center;
+  padding: 28px 40px 22px;
+  display: grid;
+  grid-template-columns: 836px 200px 1fr;
+  grid-template-rows: 84px 470px 1fr 34px;
+  gap: 22px 28px;
+  grid-template-areas:
+    "top top top"
+    "video numbers numbers"
+    "map map schools"
+    "bottom bottom bottom";
+}
+
+/* ── 머리 ── */
+.top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+.brand { position: relative; height: 72px; flex: none; }
+.brand img { height: 72px; display: block; }
+.brand-region {
+  position: absolute;
+  left: 2px;
+  top: -22px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.top h1 {
+  flex: 1;
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+.clock { text-align: right; line-height: 1.05; }
+#clock-time { font-size: 56px; font-weight: 800; }
+#clock-date { font-size: 24px; font-weight: 600; color: var(--ink-soft); }
+
+.upper { display: contents; }
+
+/* ── 홍보 영상 ── */
+.video-box {
+  grid-area: video;
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #1d1a16;
+  box-shadow: var(--shadow);
+}
+.video-box video,
+.video-box iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+  background: #000;
+}
+.video-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #efe6d4;
+  border: 4px dashed #6b6153;
+  border-radius: 22px;
+}
+.video-empty strong { font-size: 44px; font-weight: 800; }
+.video-empty span { font-size: 22px; color: #b8ad9b; }
+
+/* ── 큰 숫자 ── */
+.numbers {
+  grid-area: numbers;
+  display: grid;
+  grid-template-rows: 1fr 150px;
+  gap: 22px;
+}
+.total, .tile {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+.total {
+  padding: 26px 40px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.label { font-size: 30px; font-weight: 700; color: var(--ink-soft); }
+.total .value {
+  font-size: 150px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -4px;
+  margin-top: 6px;
+}
+.value small { font-size: 0.36em; font-weight: 800; margin-left: 14px; letter-spacing: 0; color: var(--ink-soft); }
+.earth { margin-top: 8px; font-size: 30px; font-weight: 700; color: var(--blue); }
+
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.tile { padding: 14px 28px; display: flex; flex-direction: column; justify-content: center; }
+.tile .label { font-size: 26px; }
+.tile .value { font-size: 64px; font-weight: 900; line-height: 1.05; margin-top: 4px; }
+.tile.today { background: #fff3d6; border-color: #f0cf7e; }
+.tile.today .value { color: var(--gold-deep); }
+
+/* ── 실크로드 지도 ── */
+.journey {
+  grid-area: map;
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: #1f6fb8;
+}
+.journey-head {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 22px;
+  pointer-events: none;
+}
+.trip, .next {
+  background: rgba(255, 250, 240, 0.94);
+  border-radius: 14px;
+  padding: 8px 20px;
+  font-size: 28px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+.next b { color: var(--gold-deep); }
+.map { position: absolute; inset: 0; }
+.map-inner { position: absolute; }
+.map-img {
+  position: absolute;
+  inset: 0;
+}
+.map-inner .bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#route { position: absolute; overflow: visible; }
+.city {
+  position: absolute;
+  transform: translate(-50%, -62%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 150px;
+}
+.city img { width: 96px; height: auto; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.35)); }
+.city .name {
+  margin-top: -6px;
+  background: var(--card);
+  border-radius: 10px;
+  padding: 2px 12px;
+  font-size: 24px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.city.locked img { filter: grayscale(1) brightness(0.85) drop-shadow(0 4px 4px rgba(0, 0, 0, 0.35)); opacity: 0.75; }
+.city.locked .name { color: #7d7469; background: #ece4d4; }
+.city.reached .name { background: var(--gold); color: #2a1d00; }
+.fox {
+  position: absolute;
+  width: 92px;
+  transform: translate(-50%, -88%);
+  filter: drop-shadow(0 0 10px rgba(255, 230, 140, 0.95)) drop-shadow(0 4px 4px rgba(0, 0, 0, 0.4));
+  animation: bob 1.6s ease-in-out infinite;
+  z-index: 4;
+}
+@keyframes bob {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -8px; }
+}
+
+/* ── 학교별 거리 ── */
+.schools {
+  grid-area: schools;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 20px 30px 18px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.schools-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.schools-head h2 { font-size: 32px; font-weight: 900; }
+.schools-head h2 span { font-size: 22px; font-weight: 700; color: var(--ink-soft); margin-left: 8px; }
+.pages { display: flex; gap: 10px; }
+.pages i { width: 14px; height: 14px; border-radius: 50%; background: var(--line); }
+.pages i.on { background: var(--gold); }
+.school-grid {
+  flex: 1;
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  transition: opacity 0.5s;
+}
+.school-grid.fade { opacity: 0; }
+.school {
+  display: grid;
+  grid-template-columns: 1fr auto 190px;
+  gap: 18px;
+  align-items: center;
+  border-bottom: 2px solid #efe5d2;
+  font-size: 30px;
+}
+.school .n { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.school .km { font-weight: 900; white-space: nowrap; text-align: right; font-size: 34px; }
+.school .km small { font-size: 0.7em; font-weight: 700; color: var(--ink-soft); margin-left: 4px; }
+.school .up { font-size: 24px; color: var(--green); font-weight: 800; white-space: nowrap; }
+
+/* ── 바닥 ── */
+.bottom {
+  grid-area: bottom;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 22px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.bottom .note { margin-left: auto; }
+.sample {
+  background: var(--red);
+  color: #fff;
+  padding: 3px 14px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+.offline { color: var(--red); font-weight: 800; }

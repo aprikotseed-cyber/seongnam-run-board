@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>성남이 함께 달린 길 · RAS런월드 현황판</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stage">
+    <header class="top">
+      <div class="brand">
+        <span class="brand-region">성남</span>
+        <img src="assets/brand-wordmark-ras.webp" alt="RAS런월드" />
+      </div>
+      <h1>성남이 함께 달린 길</h1>
+      <div class="clock">
+        <div id="clock-time">--:--</div>
+        <div id="clock-date"></div>
+      </div>
+    </header>
+
+    <section class="upper">
+      <div class="video-box" id="video-box">
+        <div class="video-empty">
+          <strong>홍보 영상 자리</strong>
+          <span>config.js 의 video 에 동영상 파일이나 유튜브 링크를 넣어 주세요</span>
+        </div>
+      </div>
+
+      <div class="numbers">
+        <div class="total">
+          <div class="label">지금까지 함께 달린 거리</div>
+          <div class="value"><span id="total-km">0</span><small>km</small></div>
+          <div class="earth" id="earth"></div>
+        </div>
+        <div class="tiles">
+          <div class="tile today">
+            <div class="label">오늘 달린 거리</div>
+            <div class="value"><span id="today-km">0</span><small>km</small></div>
+          </div>
+          <div class="tile">
+            <div class="label">함께하는 학교</div>
+            <div class="value"><span id="schools">0</span><small>곳</small></div>
+          </div>
+          <div class="tile">
+            <div class="label">함께 달린 학생</div>
+            <div class="value"><span id="runners">0</span><small>명</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey">
+      <div class="journey-head">
+        <div class="trip" id="trip">실크로드 1번째 여행</div>
+        <div class="next" id="next"></div>
+      </div>
+      <div class="map" id="map">
+        <div class="map-img"></div>
+        <svg id="route" preserveAspectRatio="none"></svg>
+        <div id="cities"></div>
+        <img class="fox" id="fox" src="assets/fox.webp" alt="" />
+      </div>
+    </section>
+
+    <section class="schools">
+      <div class="schools-head">
+        <h2>학교별 달린 거리 <span>가나다순</span></h2>
+        <div class="pages" id="pages"></div>
+      </div>
+      <div class="school-grid" id="school-grid"></div>
+    </section>
+
+    <footer class="bottom">
+      <span id="updated">마지막 업데이트 -</span>
+      <span class="sample" id="sample" hidden>예시 데이터 · 실제 기록이 아닙니다</span>
+      <span class="note">스쿨런 기록은 평일 8~18시 두 시간마다, 키오스크 기록은 바로 더해집니다</span>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="sample-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
