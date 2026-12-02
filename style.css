@@ -271,7 +271,16 @@ html, body {
   color: var(--ink-soft);
   font-weight: 600;
 }
+.bottom { position: relative; }
 .bottom .note { margin-left: auto; }
+.bottom .maker {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
 .sample {
   background: var(--red);
   color: #fff;
